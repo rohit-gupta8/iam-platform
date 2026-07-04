@@ -11,3 +11,4 @@ pub async fn connect_db() -> Pool<Postgres> {
         .await
         .expect("Failed to connect to PostgreSQL")
 }
+pub type DbPool = Pool<Postgres>;

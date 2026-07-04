@@ -3,9 +3,12 @@ use axum::{
     Router,
 };
 
-use crate::handlers::auth_handler;
+use crate::{
+    config::database::DbPool,
+    handlers::auth_handler,
+};
 
-pub fn auth_routes() -> Router {
+pub fn auth_routes() -> Router<DbPool> {
     Router::new()
         .route("/auth/register", post(auth_handler::register))
 }
