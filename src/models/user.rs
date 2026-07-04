@@ -24,3 +24,13 @@ pub struct RegisterRequest {
 pub struct RegisterResponse {
     pub message: String,
 }
+#[derive(Debug, Deserialize)]
+pub struct LoginRequest {
+    pub email: String,
+    pub password: String,
+}
+
+#[derive(Debug, Serialize)]
+pub struct LoginResponse {
+    pub token: String,
+}

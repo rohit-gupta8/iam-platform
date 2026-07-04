@@ -11,4 +11,5 @@ use crate::{
 pub fn auth_routes() -> Router<DbPool> {
     Router::new()
         .route("/auth/register", post(auth_handler::register))
+        .route("/auth/login", post(auth_handler::login))
 }

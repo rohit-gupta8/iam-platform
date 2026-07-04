@@ -6,10 +6,15 @@ use axum::{
 
 use crate::{
     config::database::DbPool,
-    models::user::{RegisterRequest, RegisterResponse},
+    models::user::{
+        RegisterRequest,
+        RegisterResponse,
+        LoginRequest,
+        LoginResponse,
+    },
     services::auth_service,
+    utils::jwt,
 };
-
 pub async fn register(
     State(db): State<DbPool>,
     Json(payload): Json<RegisterRequest>,
@@ -32,5 +37,29 @@ pub async fn register(
                 }),
             )
         }
+    }
+}
+pub async fn login(
+    State(db): State<DbPool>,
+    Json(payload): Json<LoginRequest>,
+) -> impl IntoResponse {
+
+    match auth_service::login_user(&db, &payload).await {
+        Ok(user) => {
+            let token = jwt::generate_token(user.id.to_string()).unwrap();
+
+            (
+                StatusCode::OK,
+                Json(LoginResponse {
+                    token,
+                }),
+            )
+        },
+        Err(err) => (
+            StatusCode::UNAUTHORIZED,
+            Json(LoginResponse {
+                token: err,
+            }),
+        ),
     }
 }

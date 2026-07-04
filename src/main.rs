@@ -3,6 +3,7 @@ mod handlers;
 mod models;
 mod routes;
 mod services;
+mod utils;
 
 use axum::Router;
 use dotenvy::dotenv;
