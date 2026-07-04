@@ -63,3 +63,11 @@ pub async fn login(
         ),
     }
 }
+pub async fn profile() -> impl IntoResponse {
+    (
+        StatusCode::OK,
+        Json(serde_json::json!({
+            "message": "Welcome! This is a protected route."
+        })),
+    )
+}

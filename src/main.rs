@@ -4,6 +4,7 @@ mod models;
 mod routes;
 mod services;
 mod utils;
+mod middleware;
 
 use axum::Router;
 use dotenvy::dotenv;
